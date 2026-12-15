@@ -4,7 +4,11 @@ class Paiement(ABC):
     def __init__(self, montant):
         if montant <= 0:
             raise ValueError('Le montant doit être strictement positif.')
-        self.montant = float(montant)
+        self._montant = float(montant)
+
+    @property
+    def montant(self):
+        return self._montant
 
     @abstractmethod
     def payer(self):

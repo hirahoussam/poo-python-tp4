@@ -1,13 +1,12 @@
-from abc import ABC, abstractmethod
 from paiement import Paiement
 class Crypto(Paiement):
 
-    def __init__(self, montant, portefeuille, devise):
+    def __init__(self, montant, wallet_id, reseau):
         super().__init__(montant)
-        if not portefeuille.strip() or not devise.strip():
-            raise ValueError('Le portefeuille et la devise sont obligatoires.')
-        self.portefeuille = portefeuille
-        self.devise = devise.upper()
+        if not wallet_id.strip() or not reseau.strip():
+            raise ValueError('L’identifiant du portefeuille et le réseau sont obligatoires.')
+        self._wallet_id = wallet_id.strip()
+        self._reseau = reseau.strip().upper()
 
     def payer(self):
-        return f'Crypto {self.devise} : paiement de {self.montant:.2f} € accepté.'
+        return f'Paiement Crypto sur le réseau {self._reseau} de {self.montant:.2f} € confirmé.'
